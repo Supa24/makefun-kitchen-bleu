@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 TEXT = (
     "Blue Kitchen, 10g oils: lemon 1.8g, grapefruit 1.6g, mint 0.6g, "
@@ -13,5 +14,4 @@ TEXT = (
 )
 
 os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(TEXT)
+Path("/output/entry.txt").write_text(TEXT, encoding="utf-8")
